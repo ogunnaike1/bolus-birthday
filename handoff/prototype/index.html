@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>The 24K Getaway</title><meta name="claude:search" content="A personal birthday invitation. The guest types their name, watches it engrave on a gold bar, opens it, reads the plan and dress code for a three-day staycation, and replies yes or no. Dark burgundy satin, white paper and gold, with tall condensed serif lettering. Also: party invite, RSVP page, event website."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16080B">
+<link rel="stylesheet" href="styles.css"></head>
+<body class="sealed">
+<section id="cover" aria-label="Your invitation">
+  <canvas class="cloth" aria-hidden="true"></canvas>
+  <div class="stage"><div class="barwrap" id="bar"><canvas width="760" height="1240" role="img"></canvas></div></div>
+  <form class="hail" id="hail" novalidate><p>You’re invited</p>
+    <label class="sr" for="who">Your name</label><input id="who" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Type your name" aria-describedby="whoErr">
+    <button class="btn light" id="open">Open your invitation</button><p class="need" id="whoErr" role="alert" hidden>Type your name first. It goes on your bar.</p></form>
+</section>
+<div id="leaf"></div>
+
+<main id="main" inert>
+  <section class="invite">
+    <div class="portrait"><picture><source media="(min-width:900px)" srcset="img/portrait.jpg"><img src="img/portrait-phone.jpg" alt="Queen Tife in a long-sleeved black dress with gold cuffs, looking straight at the camera beside a row of round lights"></picture></div>
+    <div class="words">
+      <h1>The 24K Getaway</h1>
+      <p class="when">Saturday 16 January 2027, 12:00 pm<br>to Monday 18 January, 11:00 am</p>
+      <p class="body">You’re invited to celebrate my birthday with a fun-filled 3-day staycation! Three days of good vibes, beautiful memories, laughter, partying and unforgettable moments.</p>
+      <p class="from">Queen Tife</p>
+    </div>
+  </section>
+
+  <section class="day d16" data-light><div class="num"><canvas width="900" height="760" aria-hidden="true"></canvas></div>
+    <div class="text"><p class="d">Saturday 16 January</p><h2>The Golden Night</h2><p class="plan">All-White Birthday Dinner, followed by a night out at LA Lounge.</p>
+    <p class="wear"><b>Wear all white</b>Come dressed in your best all-white outfit.</p></div></section>
+
+  <section class="day d17"><div class="num"><canvas width="900" height="760" aria-hidden="true"></canvas></div>
+    <div class="text"><p class="d">Sunday 17 January</p><h2>The Fun Day</h2><p class="plan">Outdoor activities, games and movie night.</p>
+    <p class="wear pocket"><b>Bring your pyjamas</b>For movie and games night, preferably burgundy and black.</p></div></section>
+
+  <section class="day d18" data-light><div class="num"><canvas width="900" height="760" aria-hidden="true"></canvas></div>
+    <div class="text"><p class="d">Monday 18 January</p><h2>The Farewell</h2><p class="plan">Check-out and departures by 11:00 am.</p></div></section>
+
+  <section class="place" data-light><h2>Where you’re staying</h2>
+    <div><dl><div><dt>Address</dt><dd>200 Plaistow, London E13&nbsp;0FB</dd></div><div><dt>Arrive</dt><dd>Saturday 16 January, from 12:00&nbsp;pm</dd></div><div><dt>Leave</dt><dd>Monday 18 January, by 11:00&nbsp;am</dd></div></dl>
+    <div class="row"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=200%20Plaistow%20Road%2C%20London%20E13%200FB" target="_blank" rel="noopener">Open in Maps</a><button class="btn line" data-ics>Add to calendar</button></div></div></section>
+
+  <section class="album" data-light><div><h2>The album opens on Saturday</h2><p>From 16 January, add your photos here and see everyone else’s.</p></div><div class="prints" aria-hidden="true"><i></i><i></i><i></i></div></section>
+
+  <section class="reply" id="reply"><canvas class="cloth" aria-hidden="true"></canvas>
+    <h2>Let’s&nbsp;make it a weekend to remember</h2>
+    <form class="card" id="form" novalidate>
+      <h3><span data-name></span>, will you be there?</h3>
+      <fieldset class="choice" aria-label="Your reply"><label><input type="radio" name="going" value="yes"><span>I’ll be there</span></label><label><input type="radio" name="going" value="no"><span>I can’t make it</span></label></fieldset>
+      <label class="field" id="nameField" hidden><span>Your name</span><input name="name" maxlength="24" autocomplete="given-name" autocapitalize="words"></label>
+      <div id="more" hidden>
+        <label class="field"><span>Anything you don’t eat?</span><input name="diet" placeholder="Allergies, halal, vegetarian" maxlength="200"></label>
+        <label class="field"><span>One song you need to hear</span><input name="song" placeholder="Song and artist" maxlength="120"></label>
+      </div>
+      <label class="field" id="noteField" hidden><span>A note for Tife</span><textarea name="note" rows="2" maxlength="400"></textarea></label>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn dark">Send reply</button>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1">
+      <div class="stage" id="doneStage"><div class="barwrap" id="bar2"><canvas width="760" height="1240" role="img"></canvas></div></div>
+      <h3 id="doneTitle"></h3><p id="doneText"></p>
+      <div class="row" id="doneRow"><button class="btn light" id="save">Save your bar</button><button class="btn light" data-ics>Add to calendar</button></div>
+      <button class="link" id="change">Change my reply</button>
+    </div>
+  </section>
+</main>
+<a class="btn light" id="nudge" href="#reply">Reply to Tife</a>
+<script src="bundle.js"></script>
+</body></html>

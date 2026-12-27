@@ -1,0 +1,35 @@
+/* What the real site needs on top of the prototype's stylesheet. */
+
+/* the page behind the cover can't scroll, even before any script has run */
+html:not([data-opened]) body:has(#cover){overflow:hidden;height:100dvh}
+html[data-opened] #cover{display:none}
+/* while the cover is up, the numerals' still pictures don't compete with it for a slow connection */
+html:not([data-opened]) body:has(#cover) .num .still{display:none}
+
+/* moving focus here is for screen readers, not a control to outline */
+h1[tabindex]:focus,.done:focus{outline:0}
+
+/* still pictures that stand in until the live surface is drawn, or for good without WebGL */
+.cloth canvas,.cloth img{position:absolute;inset:0;width:100%;height:100%}
+.cloth img{object-fit:cover}
+.barwrap .still{position:absolute;inset:0;width:100%;height:100%}
+.barwrap .still text{font-family:var(--cond);fill:#EBD890;text-anchor:middle}
+.barwrap .still .no{font:700 25px var(--ext);letter-spacing:6px}
+.day .num{position:relative}
+.day .num .still{position:absolute;inset:0;width:100%;height:100%}
+.d16 .num .still{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+
+/* the field only bots fill in */
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn:disabled{cursor:default}
+
+/* the album, once it is open */
+.album.open{display:block}
+.album .btn{margin-top:26px}
+.album .note{font-weight:500}
+.album .grid{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.print{background:var(--cotton);padding:10px 10px 0;box-shadow:0 10px 22px -10px #3d0a1680}
+.print img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ad9da3}
+.print div{min-height:44px;display:flex;align-items:center;justify-content:center}
+.print button{background:none;border:0;padding:0 10px;min-height:44px;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:900px){.album .grid{grid-template-columns:repeat(3,1fr);gap:28px}}
