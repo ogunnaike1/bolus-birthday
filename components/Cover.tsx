@@ -10,17 +10,17 @@ import { GoldBar } from './GoldBar';
 declare global { interface Window { __openEarly?: boolean } }
 type Props = {
   words: Words['cover']; bar: Words['bar']; fonts: BarFonts;
-  name: string; no: number | null; yes: boolean;
+  name: string; yes: boolean;
   leaf: RefObject<HTMLDivElement | null>;
   onName: (name: string) => void; onOpened: (name: string) => void;
 };
 
-export function Cover({ words, bar, fonts, name, no, yes, leaf, onName, onOpened }: Props) {
+export function Cover({ words, bar, fonts, name, yes, leaf, onName, onOpened }: Props) {
   const cover = useRef<HTMLElement>(null), hail = useRef<HTMLFormElement>(null), who = useRef<HTMLInputElement>(null), wrap = useRef<HTMLDivElement>(null);
   const live = useRef<LiveBar | null>(null), opening = useRef(false);
   const [need, setNeed] = useState(false);
   const [ready] = useState(() => { let done = () => {}; const wait = new Promise<void>((r) => { done = r; }); return { wait, done }; });
-  const struck: Struck = { name: name || bar.blank, no, yes };
+  const struck: Struck = { name: name || bar.blank, no: null, yes };
 
   async function open() {
     if (opening.current) return;

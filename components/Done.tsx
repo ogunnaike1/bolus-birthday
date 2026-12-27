@@ -5,21 +5,22 @@ import type { BarFonts } from '@/lib/fonts';
 import type { LiveBar } from '@/lib/live-bar';
 import { animate, isCalm, pause } from '@/lib/motion';
 import { saveFile, storyImage } from '@/lib/story';
+import { whatsappLink } from '@/lib/whatsapp';
 import type { CopyCloth } from './Cloth';
 import { GoldBar } from './GoldBar';
 import type { Saved } from './Reply';
 
 type Props = {
-  code: string; fonts: BarFonts; saved: Saved; words: Words['done']; label: string; hidden: boolean;
+  number: string; reply: Words['reply']; fonts: BarFonts; saved: Saved; words: Words['done']; label: string; hidden: boolean;
   /** They have just pressed Send, so the YES is struck in front of them. Otherwise it is already there. */
   fresh: boolean;
   cloth: RefObject<CopyCloth | null>; onChange: () => void;
 };
 
-export function Done({ code, fonts, saved, words, label, hidden, fresh, cloth, onChange }: Props) {
+export function Done({ number, reply, fonts, saved, words, label, hidden, fresh, cloth, onChange }: Props) {
   const box = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), bar = useRef<LiveBar | null>(null), struck = useRef(false);
   const [marked, setMarked] = useState(!fresh);
-  const yes = saved.reply === 'yes', { name, no } = saved;
+  const yes = saved.reply === 'yes', { name } = saved, no = null;
 
   useEffect(() => {
     if (!fresh) return;
@@ -51,7 +52,8 @@ export function Done({ code, fonts, saved, words, label, hidden, fresh, cloth, o
       {yes && <div className="stage" id="doneStage" ref={stage}><GoldBar label={label} fonts={fonts} struck={{ name, no, yes: marked }} zone={stage} onReady={(b) => void onReady(b)} /></div>}
       <h3 id="doneTitle">{yes ? words.yesTitle : words.noTitle}, {name}</h3>
       <p id="doneText">{yes ? words.yesText : words.noText}</p>
-      {yes && <div className="row" id="doneRow"><button className="btn light" id="save" onClick={() => void save()}>{words.save}</button><a className="btn light" href={`/calendar?c=${encodeURIComponent(code)}`}>{words.calendar}</a></div>}
+      {yes && <div className="row" id="doneRow"><button className="btn light" id="save" onClick={() => void save()}>{words.save}</button><a className="btn light" href="/calendar">{words.calendar}</a></div>}
+      <a className="link" href={whatsappLink(number, reply, saved)}>{words.again}</a>
       <button className="link" id="change" onClick={onChange}>{words.change}</button>
     </div>
   );

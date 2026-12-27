@@ -37,7 +37,7 @@ export function Day({ day }: { day: (typeof event.days)[number] }) {
   );
 }
 
-export function Place({ code }: { code: string }) {
+export function Place() {
   const p = words.place, rows = [['Address', event.address.replace(/ (?=\S+$)/, '\u00a0')], ['Arrive', p.arrive], ['Leave', p.leave]];
   return (
     <section className="place" data-light="">
@@ -46,7 +46,7 @@ export function Place({ code }: { code: string }) {
         <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div className="row">
           <a className="btn line" href={event.mapsUrl} target="_blank" rel="noopener">{p.maps}</a>
-          <a className="btn line" href={`/calendar?c=${encodeURIComponent(code)}`}>{p.calendar}</a>
+          <a className="btn line" href="/calendar">{p.calendar}</a>
         </div>
       </div>
     </section>
