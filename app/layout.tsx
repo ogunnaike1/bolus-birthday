@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: { icon: 'data:,' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#16080B' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#061A13' };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   // suppressHydrationWarning: a script on the invitation marks <html> before React starts

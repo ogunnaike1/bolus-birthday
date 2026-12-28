@@ -8,7 +8,7 @@ import { useCanvas } from './useCanvas';
 
 const cut: Record<Material, { map: MapName; still: string; range: number; opts: SurfaceOptions }> = {
   paper: { map: 'n16', still: '/fallback/16.jpg', range: .55, opts: {} },
-  satin: { map: 'n17', still: '/fallback/17.png', range: .8, opts: { zoom: 1.5, seed: [3, 1], lift: 1.7, silk: '#A11F38' } },
+  satin: { map: 'n17', still: '/fallback/17.png', range: .8, opts: { zoom: 1.5, seed: [3, 1], lift: 1.7, silk: '#17936A' } },
   gold: { map: 'n18', still: '/fallback/18.png', range: .6, opts: {} },
 };
 

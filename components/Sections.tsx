@@ -18,7 +18,6 @@ export function Invite() {
         <h1 tabIndex={-1}>{event.title}</h1>
         <p className="when">{words.when[0]}<br />{words.when[1]}</p>
         <p className="body">{event.intro}</p>
-        <p className="from">{event.host}</p>
       </div>
     </section>
   );

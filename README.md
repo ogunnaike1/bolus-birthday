@@ -1,6 +1,6 @@
 # The 24K Getaway
 
-The birthday invitation for Queen Tife, 16 to 18 January 2027. The front page is the invitation: send guests the site's address.
+The birthday invitation for Tife, 16 to 18 January 2027. The front page is the invitation: send guests the site's address.
 
 ## Run it on your computer
 

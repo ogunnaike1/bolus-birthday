@@ -3,7 +3,6 @@ import 'server-only'; // the address must never end up in a file the browser can
 // Every word and fact on the site lives here. Change it once, it changes everywhere.
 export const event = {
   title: 'The 24K Getaway',
-  host: 'Queen Tife',
   hostShort: 'Tife',
   // London is on GMT in January, so these UTC times are also the local times.
   startsAt: '2027-01-16T12:00:00Z',
@@ -11,7 +10,7 @@ export const event = {
   timeZone: 'Europe/London',
   address: '200 Plaistow, London E13 0FB',
   // Replies are sent to this number on WhatsApp: country code first, digits only. It can be seen by anyone with the site.
-  whatsapp: '2348131561562',
+  whatsapp: '447362241226',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=200%20Plaistow%20Road%2C%20London%20E13%200FB',
   intro:
     'You’re invited to celebrate my birthday with a fun-filled 3-day staycation! Three days of good vibes, beautiful memories, laughter, partying and unforgettable moments.',
@@ -27,7 +26,7 @@ const day = event.days;
 /** The rest of the wording. Client components are handed the parts they need. */
 export const words = {
   when: ['Saturday 16 January 2027, 12:00 pm', 'to Monday 18 January, 11:00 am'],
-  portraitAlt: 'Queen Tife in a long-sleeved black dress with gold cuffs, looking straight at the camera beside a row of round lights',
+  portraitAlt: 'Tife in a long-sleeved black dress with gold cuffs, looking straight at the camera beside a row of round lights',
   shareDescription: 'You’re invited. Saturday 16 to Monday 18 January 2027, London.',
   place: {
     title: 'Where you’re staying',

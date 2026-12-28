@@ -11,7 +11,7 @@ export async function storyImage(struck: Struck, fonts: BarFonts, { bar, cloth }
   if (cloth) cloth(x, w, h);
   else { const i = await picture('/fallback/satin-phone.jpg'), k = Math.max(w / i.width, h / i.height); x.drawImage(i, (w - i.width * k) / 2, (h - i.height * k) / 2, i.width * k, i.height * k); }
   const bw = barH * 760 / 1240, bx = (w - bw) / 2, by = (h - barH) / 2;
-  x.shadowColor = '#050102E0'; x.shadowBlur = 80; x.shadowOffsetY = 40;
+  x.shadowColor = '#020806E0'; x.shadowBlur = 80; x.shadowOffsetY = 40;
   if (bar) bar.copyTo(x, bx, by, bw, barH);
   else {
     x.drawImage(await picture(struck.yes ? '/fallback/bar-yes.png' : '/fallback/bar.png'), bx, by, bw, barH);

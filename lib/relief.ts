@@ -173,8 +173,8 @@ export function surface(canvas: HTMLCanvasElement, material: Material, opts: Sur
   const draw = () => {
     gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U('res'), canvas.width, canvas.height); gl.uniform2f(U('tilt'), ...st.tilt); gl.uniform1f(U('sweep'), st.sweep);
     if (material === 'gold') gl.uniform1f(U('flash'), st.flash);
-    if (material === 'paper') gl.uniform3f(U('ground'), ...rgb(hex(opts.ground || '#F1F0EF')));
-    if (material === 'satin') { gl.uniform1f(U('useMap'), opts.map ? 1 : 0); gl.uniform3f(U('deep'), ...rgb(lin(hex(opts.deep || '#2A0810')))); gl.uniform3f(U('silk'), ...rgb(lin(hex(opts.silk || '#7A1629')))); gl.uniform3f(U('sheen'), ...rgb(lin(hex(opts.sheen || '#D99A8F')))); gl.uniform1f(U('zoom'), opts.zoom || 2.2); gl.uniform1f(U('lift'), opts.lift || 1); gl.uniform2f(U('seed'), ...(opts.seed || [0, 0])); }
+    if (material === 'paper') gl.uniform3f(U('ground'), ...rgb(hex(opts.ground || '#F8F3E8')));
+    if (material === 'satin') { gl.uniform1f(U('useMap'), opts.map ? 1 : 0); gl.uniform3f(U('deep'), ...rgb(lin(hex(opts.deep || '#06281C')))); gl.uniform3f(U('silk'), ...rgb(lin(hex(opts.silk || '#0F7553')))); gl.uniform3f(U('sheen'), ...rgb(lin(hex(opts.sheen || '#C4ECD6')))); gl.uniform1f(U('zoom'), opts.zoom || 2.2); gl.uniform1f(U('lift'), opts.lift || 1); gl.uniform2f(U('seed'), ...(opts.seed || [0, 0])); }
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   return { draw, setMap, state: st, canvas, lose: () => gl.getExtension('WEBGL_lose_context')?.loseContext() };
