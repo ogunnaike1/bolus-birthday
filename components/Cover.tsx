@@ -4,7 +4,6 @@ import type { BarFonts } from '@/lib/fonts';
 import type { LiveBar, Struck } from '@/lib/live-bar';
 import { animate, clamp, clean, ease, isCalm, pause } from '@/lib/motion';
 import type { Words } from '@/lib/event';
-import { Cloth } from './Cloth';
 import { GoldBar } from './GoldBar';
 
 declare global { interface Window { __openEarly?: boolean } }
@@ -66,7 +65,6 @@ export function Cover({ words, bar, fonts, name, yes, leaf, onName, onOpened }: 
 
   return (
     <section id="cover" aria-label={words.label} ref={cover}>
-      <Cloth scale={.75} seed={[0, 0]} zoom={[1.7, 2]} />
       <div className="stage">
         <GoldBar label={bar.label} fonts={fonts} struck={struck} zone={cover} wrap={wrap} onReady={(b) => { live.current = b; ready.done(); }} onClick={() => void open()} />
       </div>
